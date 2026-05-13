@@ -1,0 +1,37 @@
+services:
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - JD_PARSER_URL=http://jd-parser:3001
+      - CV_STORE_URL=http://cv-store:3002
+      - AI_AGENT_URL=http://ai-agent:3003
+    depends_on:
+      - jd-parser
+      - cv-store
+      - ai-agent
+
+
+  jd-parser:
+    build: ./services/jd-parser
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001 
+
+  cv-store:
+    build: ./services/cv-store
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+
+  ai-agent:
+    build: ./services/ai-agent
+    ports:
+      - "3003:3003"
+    environment:
+      - PORT=3003
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}            
